@@ -3,37 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Companion Tracker</title>
+    <title>FC Mobile Ultimate Hub</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; }
-        header { background: #333; color: #fff; padding: 10px 0; text-align: center; }
-        section { background: #fff; margin: 20px 0; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        h2 { color: #333; }
-        ul { list-style-type: none; padding: 0; }
-        li { padding: 8px; border-bottom: 1px solid #ddd; }
+        :root {
+            --primary: #1a1a2e;
+            --accent: #e94560;
+            --secondary: #0f3460;
+            --text: #ffffff;
+            --bg: #16213e;
+            --card-bg: #1a1a2e;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        h1 { margin: 0; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        h2 { border-bottom: 1px solid var(--secondary); padding-bottom: 10px; margin-top: 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #0f3460;
+        }
+        th { background-color: var(--secondary); color: var(--accent); }
+        .stat-value { font-weight: bold; color: #4ecca3; }
+        .player-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 10px;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>Game Companion Tracker</h1>
+    <h1>FC Mobile Ultimate Hub</h1>
+    <p>Squad Management & Scouting Terminal</p>
 </header>
 
-<section>
-    <h2>Player Stats</h2>
-    <p>Track your level, score, and inventory here.</p>
-    <ul>
-        <li><strong>Level:</strong> 15</li>
-        <li><strong>Gold:</strong> 1,250</li>
-        <li><strong>Current Quest:</strong> Defeat the Dragon</li>
-    </ul>
-</section>
+<div class="grid-container">
+    <!-- Active Player Stats -->
+    <div class="card">
+        <h2>My Squad Key Player</h2>
+        <div>
+            <div class="player-img">VVD</div>
+            <span style="font-size: 1.2em; font-weight: bold;">Virgil van Dijk</span>
+        </div>
+        <table>
+            <tr>
+                <td>Position</td>
+                <td class="stat-value">CB</td>
+            </tr>
+            <tr>
+                <td>OVR</td>
+                <td class="stat-value">95</td>
+            </tr>
+            <tr>
+                <td>Pace</td>
+                <td class="stat-value">84</td>
+            </tr>
+            <tr>
+                <td>Defending</td>
+                <td class="stat-value">96</td>
+            </tr>
+            <tr>
+                <td>Physical</td>
+                <td class="stat-value">94</td>
+            </tr>
+        </table>
+    </div>
 
-<section>
-    <h2>Quick Notes</h2>
-    <p> Jot down important tips or reminders.</p>
-    <p><em>Remember to save stamina for the weekend event!</em></p>
-</section>
+    <!-- Player Comparison -->
+    <div class="card">
+        <h2>Striker Comparison</h2>
+        <table>
+            <tr>
+                <th>Attribute</th>
+                <th>Ronaldo</th>
+                <th>Mbappé</th>
+            </tr>
+            <tr>
+                <td>OVR</td>
+                <td>96</td>
+                <td>97</td>
+            </tr>
+            <tr>
+                <td>Pace</td>
+                <td>91</td>
+                <td>99</td>
+            </tr>
+            <tr>
+                <td>Shooting</td>
+                <td>95</td>
+                <td>93</td>
+            </tr>
+            <tr>
+                <td>Dribbling</td>
+                <td>92</td>
+                <td>96</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- New Coming Players -->
+    <div class="card">
+        <h2>Scouting Report: New Arrivals</h2>
+        <p>Keep an eye on these highly anticipated upcoming player drops:</p>
+        <ul>
+            <li><strong>Jude Bellingham</strong> - CAM (Future Stars Event)</li>
+            <li><strong>Cole Palmer</strong> - RW (Breakout Star)</li>
+            <li><strong>Kobbie Mainoo</strong> - CM (Rising Talent)</li>
+        </ul>
+        <hr style="border-color: var(--secondary);">
+        <p><small>*Stats update dynamically with market fluctuations.</small></p>
+    </div>
+</div>
 
 </body>
 </html>
